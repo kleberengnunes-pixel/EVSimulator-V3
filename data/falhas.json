@@ -1,0 +1,33 @@
+{
+  "Normal": {
+    "descricao": "Sinal dentro da faixa esperada.",
+    "efeito": "Nenhum DTC ativo simulado.",
+    "mult": 1.0,
+    "offset": 0.0
+  },
+  "Circuito aberto": {
+    "descricao": "Interrupção no fio de sinal, alimentação ou retorno.",
+    "efeito": "Sinal flutua ou fica em tensão extrema; DTC de circuito/faixa provável.",
+    "mode": "open"
+  },
+  "Curto ao terra": {
+    "descricao": "Linha de sinal ou alimentação aterrada indevidamente.",
+    "efeito": "Sinal tende a 0 V; DTC de sinal baixo provável.",
+    "mode": "gnd"
+  },
+  "Curto ao positivo": {
+    "descricao": "Linha de sinal em contato com alimentação/referência.",
+    "efeito": "Sinal tende ao máximo; DTC de sinal alto provável.",
+    "mode": "pos"
+  },
+  "Sinal intermitente": {
+    "descricao": "Mau contato, vibração, oxidação ou chicote rompido parcialmente.",
+    "efeito": "Quedas abruptas e perda temporária de sinal; DTC intermitente provável.",
+    "mode": "intermittent"
+  },
+  "Fora de faixa/plausibilidade": {
+    "descricao": "Sinal existe, mas é incoerente com outras variáveis do sistema.",
+    "efeito": "DTC de range/performance ou correlação provável.",
+    "mode": "range"
+  }
+}

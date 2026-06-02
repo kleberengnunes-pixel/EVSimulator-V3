@@ -1,0 +1,14 @@
+{
+  "professor": {
+    "name": "Professor",
+    "role": "professor",
+    "salt": "senai-cimatec-demo",
+    "password_hash": "120de7e7851b7408fc680b9cf7a4b94128382182a0c48e1fffd3a70ffed41697"
+  },
+  "aluno": {
+    "name": "Aluno",
+    "role": "aluno",
+    "salt": "laboratorio-demo",
+    "password_hash": "1f47f0e762e56e272b21c647d13864e43d455a9208443d791f82fbd40071ddf9"
+  }
+}

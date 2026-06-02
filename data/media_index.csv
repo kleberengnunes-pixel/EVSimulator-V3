@@ -1,0 +1,28 @@
+id,arquivo,tipo,origem,observacao
+ckp,assets/componentes/ckp.png,imagem_didatica,gerada_programaticamente,livre para uso interno e substituição por foto real própria
+cmp,assets/componentes/cmp.png,imagem_didatica,gerada_programaticamente,livre para uso interno e substituição por foto real própria
+maf,assets/componentes/maf.png,imagem_didatica,gerada_programaticamente,livre para uso interno e substituição por foto real própria
+map,assets/componentes/map.png,imagem_didatica,gerada_programaticamente,livre para uso interno e substituição por foto real própria
+tps,assets/componentes/tps.png,imagem_didatica,gerada_programaticamente,livre para uso interno e substituição por foto real própria
+ect,assets/componentes/ect.png,imagem_didatica,gerada_programaticamente,livre para uso interno e substituição por foto real própria
+iat,assets/componentes/iat.png,imagem_didatica,gerada_programaticamente,livre para uso interno e substituição por foto real própria
+o2,assets/componentes/o2.png,imagem_didatica,gerada_programaticamente,livre para uso interno e substituição por foto real própria
+knock,assets/componentes/knock.png,imagem_didatica,gerada_programaticamente,livre para uso interno e substituição por foto real própria
+vss,assets/componentes/vss.png,imagem_didatica,gerada_programaticamente,livre para uso interno e substituição por foto real própria
+abs_wheel,assets/componentes/abs_wheel.png,imagem_didatica,gerada_programaticamente,livre para uso interno e substituição por foto real própria
+nox,assets/componentes/nox.png,imagem_didatica,gerada_programaticamente,livre para uso interno e substituição por foto real própria
+parking,assets/componentes/parking.png,imagem_didatica,gerada_programaticamente,livre para uso interno e substituição por foto real própria
+rain,assets/componentes/rain.png,imagem_didatica,gerada_programaticamente,livre para uso interno e substituição por foto real própria
+fuel_level,assets/componentes/fuel_level.png,imagem_didatica,gerada_programaticamente,livre para uso interno e substituição por foto real própria
+injector,assets/componentes/injector.png,imagem_didatica,gerada_programaticamente,livre para uso interno e substituição por foto real própria
+ignition_coil,assets/componentes/ignition_coil.png,imagem_didatica,gerada_programaticamente,livre para uso interno e substituição por foto real própria
+throttle_body,assets/componentes/throttle_body.png,imagem_didatica,gerada_programaticamente,livre para uso interno e substituição por foto real própria
+egr,assets/componentes/egr.png,imagem_didatica,gerada_programaticamente,livre para uso interno e substituição por foto real própria
+fuel_pump,assets/componentes/fuel_pump.png,imagem_didatica,gerada_programaticamente,livre para uso interno e substituição por foto real própria
+cooling_fan,assets/componentes/cooling_fan.png,imagem_didatica,gerada_programaticamente,livre para uso interno e substituição por foto real própria
+ecu,assets/componentes/ecu.png,imagem_didatica,gerada_programaticamente,livre para uso interno e substituição por foto real própria
+abs_module,assets/componentes/abs_module.png,imagem_didatica,gerada_programaticamente,livre para uso interno e substituição por foto real própria
+airbag_module,assets/componentes/airbag_module.png,imagem_didatica,gerada_programaticamente,livre para uso interno e substituição por foto real própria
+bcm,assets/componentes/bcm.png,imagem_didatica,gerada_programaticamente,livre para uso interno e substituição por foto real própria
+referencia_sensores,assets/referencias/sensores_referencia_melhorada.png,referencia,imagem enviada pelo usuário,usar como referência visual; verificar direitos antes de publicação
+referencia_luzes,assets/referencias/luzes_painel_referencia_melhorada.png,referencia,imagem enviada pelo usuário,usar como referência visual; verificar direitos antes de publicação

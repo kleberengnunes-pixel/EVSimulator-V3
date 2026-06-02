@@ -1,0 +1,1203 @@
+[
+  {
+    "id": "ckp",
+    "nome": "Sensor CKP / Rotação do Motor",
+    "categoria": "Sensor",
+    "sistema": "Gerenciamento do motor",
+    "tipo_sinal": "digital_freq",
+    "imagem": "assets/componentes/ckp.png",
+    "icone": "⚙️",
+    "funcao": "Informa à ECU a posição angular e a rotação do virabrequim. É referência primária para sincronismo de injeção e ignição.",
+    "alimentacao": "Hall: 5 V ou 12 V; Indutivo: não usa alimentação externa",
+    "terra": "Terra de sensor ou retorno dedicado",
+    "sinal": "Hall: onda quadrada 0–5 V ou 0–12 V; indutivo: sinal AC variável com rotação",
+    "pinos": "Hall típico: 1=Vref, 2=sinal, 3=terra. Indutivo típico: 2 fios + blindagem quando aplicável.",
+    "faixa_normal": "Marcha lenta: frequência proporcional à rotação; amplitude Hall estável; indutivo cresce com RPM.",
+    "parametros": {
+      "rpm_min": 600,
+      "rpm_max": 4000,
+      "freq_base_hz": 40,
+      "amp_v": 5,
+      "offset_v": 0,
+      "duty": 50
+    },
+    "dtcs": [
+      {
+        "codigo": "P0335",
+        "descricao": "Circuito do sensor de posição do virabrequim"
+      },
+      {
+        "codigo": "P0336",
+        "descricao": "Faixa/desempenho do sensor CKP"
+      },
+      {
+        "codigo": "P0339",
+        "descricao": "Sinal intermitente do CKP"
+      }
+    ],
+    "sintomas": "Motor não pega, apagamento súbito, falhas de sincronismo, ausência de RPM no scanner durante partida.",
+    "diagnostico": [
+      "Conferir alimentação e terra se for Hall.",
+      "Verificar presença de RPM no scanner durante partida.",
+      "Medir sinal no osciloscópio durante acionamento do motor de partida.",
+      "Inspecionar distância sensor/roda fônica, sujeira metálica e chicote."
+    ]
+  },
+  {
+    "id": "cmp",
+    "nome": "Sensor CMP / Fase do Comando",
+    "categoria": "Sensor",
+    "sistema": "Gerenciamento do motor",
+    "tipo_sinal": "digital_freq",
+    "imagem": "assets/componentes/cmp.png",
+    "icone": "🔁",
+    "funcao": "Identifica a fase do eixo comando para sincronizar injeção sequencial, comando variável e partida rápida.",
+    "alimentacao": "5 V ou 12 V conforme aplicação",
+    "terra": "Terra de sensor",
+    "sinal": "Onda quadrada 0–5 V ou 0–12 V, geralmente com menor frequência que o CKP",
+    "pinos": "3 fios: alimentação, sinal e terra.",
+    "faixa_normal": "Sinal digital coerente com CKP; fase estável entre virabrequim e comando.",
+    "parametros": {
+      "rpm_min": 600,
+      "rpm_max": 4000,
+      "freq_base_hz": 10,
+      "amp_v": 5,
+      "offset_v": 0,
+      "duty": 45
+    },
+    "dtcs": [
+      {
+        "codigo": "P0340",
+        "descricao": "Circuito do sensor de posição do comando"
+      },
+      {
+        "codigo": "P0341",
+        "descricao": "Faixa/desempenho do sensor CMP"
+      },
+      {
+        "codigo": "P0016",
+        "descricao": "Correlação virabrequim/comando fora do esperado"
+      }
+    ],
+    "sintomas": "Partida longa, falhas, consumo elevado, modo degradado, perda de comando variável.",
+    "diagnostico": [
+      "Comparar fase CKP x CMP no osciloscópio.",
+      "Conferir alimentação, terra e sinal.",
+      "Verificar sincronismo mecânico da distribuição.",
+      "Inspecionar conectores e contaminação por óleo."
+    ]
+  },
+  {
+    "id": "maf",
+    "nome": "Sensor MAF / Fluxo de Ar",
+    "categoria": "Sensor",
+    "sistema": "Admissão e mistura",
+    "tipo_sinal": "analogico",
+    "imagem": "assets/componentes/maf.png",
+    "icone": "🌬️",
+    "funcao": "Mede a massa ou volume de ar admitido para cálculo de carga, injeção e estratégias de emissões.",
+    "alimentacao": "12 V ou 5 V conforme construção",
+    "terra": "Terra de potência e/ou terra de sensor",
+    "sinal": "Analógico 0–5 V ou frequência proporcional ao fluxo de ar",
+    "pinos": "4 a 5 fios: alimentação, terra, sinal MAF e, em alguns casos, IAT integrado.",
+    "faixa_normal": "Marcha lenta: baixa tensão/fluxo; aceleração: aumento progressivo sem quedas abruptas.",
+    "parametros": {
+      "min_v": 0.6,
+      "max_v": 4.5,
+      "normal_v": 1.2,
+      "label": "Carga do motor"
+    },
+    "dtcs": [
+      {
+        "codigo": "P0100",
+        "descricao": "Circuito do sensor MAF"
+      },
+      {
+        "codigo": "P0101",
+        "descricao": "Faixa/desempenho do MAF"
+      },
+      {
+        "codigo": "P0102",
+        "descricao": "Sinal baixo do MAF"
+      },
+      {
+        "codigo": "P0103",
+        "descricao": "Sinal alto do MAF"
+      }
+    ],
+    "sintomas": "Marcha lenta irregular, perda de potência, fumaça, consumo alto, mistura pobre/rica.",
+    "diagnostico": [
+      "Conferir filtro de ar, entrada falsa e dutos rachados.",
+      "Analisar g/s no scanner em marcha lenta e aceleração.",
+      "Verificar alimentação, terra e queda de tensão no chicote.",
+      "Limpar apenas com produto adequado quando aplicável."
+    ]
+  },
+  {
+    "id": "map",
+    "nome": "Sensor MAP / Pressão do Coletor",
+    "categoria": "Sensor",
+    "sistema": "Admissão e turbo",
+    "tipo_sinal": "analogico",
+    "imagem": "assets/componentes/map.png",
+    "icone": "📈",
+    "funcao": "Mede a pressão absoluta no coletor para cálculo de carga, correção por altitude e controle de turbo quando aplicável.",
+    "alimentacao": "5 V de referência",
+    "terra": "Terra de sensor",
+    "sinal": "Analógico aproximadamente 0,5–4,5 V",
+    "pinos": "3 fios: Vref 5 V, sinal e terra.",
+    "faixa_normal": "Motor desligado: próximo à pressão atmosférica; marcha lenta aspirado: tensão menor por vácuo; turbo: aumenta sob carga.",
+    "parametros": {
+      "min_v": 0.5,
+      "max_v": 4.5,
+      "normal_v": 1.2,
+      "label": "Pressão/carga"
+    },
+    "dtcs": [
+      {
+        "codigo": "P0105",
+        "descricao": "Circuito do sensor MAP/BARO"
+      },
+      {
+        "codigo": "P0106",
+        "descricao": "Faixa/desempenho do MAP"
+      },
+      {
+        "codigo": "P0107",
+        "descricao": "Sinal baixo do MAP"
+      },
+      {
+        "codigo": "P0108",
+        "descricao": "Sinal alto do MAP"
+      }
+    ],
+    "sintomas": "Perda de potência, consumo alto, fumaça, controle de turbo incorreto, modo emergência.",
+    "diagnostico": [
+      "Comparar MAP com BARO com ignição ligada e motor desligado.",
+      "Conferir mangueira/tomada de pressão obstruída.",
+      "Medir Vref 5 V, terra e sinal.",
+      "Cruzar leitura com rotação, posição de borboleta e pressão de turbo."
+    ]
+  },
+  {
+    "id": "tps",
+    "nome": "Sensor TPS / Posição da Borboleta",
+    "categoria": "Sensor",
+    "sistema": "Aceleração eletrônica",
+    "tipo_sinal": "analogico",
+    "imagem": "assets/componentes/tps.png",
+    "icone": "🦋",
+    "funcao": "Informa a posição da borboleta/acelerador para controle de torque, marcha lenta e plausibilidade de segurança.",
+    "alimentacao": "5 V de referência",
+    "terra": "Terra de sensor",
+    "sinal": "Analógico 0,5–4,5 V; em sistemas eletrônicos pode ter dois sinais inversos/relacionados",
+    "pinos": "3 a 6 fios conforme sensor simples ou duplo.",
+    "faixa_normal": "Fechado: ~0,5–0,8 V; aberto: ~4,0–4,5 V; variação contínua sem falhas.",
+    "parametros": {
+      "min_v": 0.5,
+      "max_v": 4.5,
+      "normal_v": 0.7,
+      "label": "Abertura da borboleta"
+    },
+    "dtcs": [
+      {
+        "codigo": "P0120",
+        "descricao": "Circuito TPS/APPS"
+      },
+      {
+        "codigo": "P0122",
+        "descricao": "Sinal baixo TPS"
+      },
+      {
+        "codigo": "P0123",
+        "descricao": "Sinal alto TPS"
+      },
+      {
+        "codigo": "P2135",
+        "descricao": "Correlação TPS 1/TPS 2"
+      }
+    ],
+    "sintomas": "Resposta lenta, rotação oscilando, perda de potência, EPC/limp mode, aceleração limitada.",
+    "diagnostico": [
+      "Verificar varredura contínua no osciloscópio ou multímetro gráfico.",
+      "Comparar sensores redundantes no scanner.",
+      "Conferir Vref, terra e conectores.",
+      "Executar aprendizagem/adaptação quando necessário."
+    ]
+  },
+  {
+    "id": "ect",
+    "nome": "Sensor ECT / Temperatura do Líquido",
+    "categoria": "Sensor",
+    "sistema": "Arrefecimento e partida",
+    "tipo_sinal": "ntc",
+    "imagem": "assets/componentes/ect.png",
+    "icone": "🌡️",
+    "funcao": "Mede a temperatura do líquido de arrefecimento para enriquecimento de partida, ventoinha, proteção térmica e cálculo de emissões.",
+    "alimentacao": "5 V via resistor pull-up interno da ECU",
+    "terra": "Terra de sensor",
+    "sinal": "Tensão variável em sensor NTC; tensão alta a frio e baixa a quente",
+    "pinos": "2 fios: sinal/pull-up e terra de sensor.",
+    "faixa_normal": "A frio próximo à temperatura ambiente; aquecimento progressivo sem saltos incoerentes.",
+    "parametros": {
+      "temp_min": -10,
+      "temp_max": 120,
+      "v_cold": 4.2,
+      "v_hot": 0.4,
+      "normal_temp": 90
+    },
+    "dtcs": [
+      {
+        "codigo": "P0115",
+        "descricao": "Circuito ECT"
+      },
+      {
+        "codigo": "P0117",
+        "descricao": "Sinal baixo ECT"
+      },
+      {
+        "codigo": "P0118",
+        "descricao": "Sinal alto ECT"
+      },
+      {
+        "codigo": "P0128",
+        "descricao": "Temperatura abaixo do esperado/termostato"
+      }
+    ],
+    "sintomas": "Partida ruim, ventoinha acionada direto, consumo alto, marcha lenta alterada, marcador incorreto.",
+    "diagnostico": [
+      "Comparar temperatura ECT/IAT com motor frio.",
+      "Medir resistência do NTC e comparar com tabela.",
+      "Verificar tensão de sinal e terra.",
+      "Conferir válvula termostática e circulação do líquido."
+    ]
+  },
+  {
+    "id": "iat",
+    "nome": "Sensor IAT / Temperatura do Ar",
+    "categoria": "Sensor",
+    "sistema": "Admissão e mistura",
+    "tipo_sinal": "ntc",
+    "imagem": "assets/componentes/iat.png",
+    "icone": "🌡️",
+    "funcao": "Mede a temperatura do ar admitido para correção de densidade, combustível e avanço/torque.",
+    "alimentacao": "5 V via pull-up interno",
+    "terra": "Terra de sensor",
+    "sinal": "NTC: tensão alta a frio e baixa a quente",
+    "pinos": "2 fios quando separado; pode estar integrado ao MAF/MAP.",
+    "faixa_normal": "Motor frio: próximo à temperatura ambiente; sob carga pode subir conforme aquecimento da admissão.",
+    "parametros": {
+      "temp_min": -10,
+      "temp_max": 90,
+      "v_cold": 4.2,
+      "v_hot": 0.6,
+      "normal_temp": 35
+    },
+    "dtcs": [
+      {
+        "codigo": "P0110",
+        "descricao": "Circuito IAT"
+      },
+      {
+        "codigo": "P0112",
+        "descricao": "Sinal baixo IAT"
+      },
+      {
+        "codigo": "P0113",
+        "descricao": "Sinal alto IAT"
+      }
+    ],
+    "sintomas": "Correção incorreta de mistura, consumo alterado, perda de desempenho em carga.",
+    "diagnostico": [
+      "Comparar IAT com temperatura ambiente após repouso.",
+      "Verificar integração com MAF/MAP.",
+      "Medir sinal e retorno de sensor.",
+      "Inspecionar chicote próximo ao coletor/admissão."
+    ]
+  },
+  {
+    "id": "o2",
+    "nome": "Sonda Lambda / Sensor de Oxigênio",
+    "categoria": "Sensor",
+    "sistema": "Emissões e mistura",
+    "tipo_sinal": "lambda",
+    "imagem": "assets/componentes/o2.png",
+    "icone": "🧪",
+    "funcao": "Monitora oxigênio residual nos gases de escape para controle em malha fechada da mistura e eficiência catalítica.",
+    "alimentacao": "Aquecedor geralmente 12 V com controle pela ECU; célula gera ou modula sinal",
+    "terra": "Terra do aquecedor e referência de sinal conforme tipo",
+    "sinal": "Narrowband: comutação ~0,1–0,9 V; wideband: corrente/tensão processada",
+    "pinos": "1 a 6 fios conforme aquecimento e tipo narrow/wideband.",
+    "faixa_normal": "Narrowband pré-catalisador comutando após aquecimento; pós-catalisador mais estável.",
+    "parametros": {
+      "min_v": 0.1,
+      "max_v": 0.9,
+      "freq_hz": 1.2
+    },
+    "dtcs": [
+      {
+        "codigo": "P0130",
+        "descricao": "Circuito O2 banco 1 sensor 1"
+      },
+      {
+        "codigo": "P0133",
+        "descricao": "Resposta lenta da sonda"
+      },
+      {
+        "codigo": "P0135",
+        "descricao": "Aquecedor da sonda"
+      }
+    ],
+    "sintomas": "Consumo elevado, emissões fora do padrão, luz de injeção, correção de combustível saturada.",
+    "diagnostico": [
+      "Confirmar temperatura de operação e aquecedor.",
+      "Observar comutação e trims de combustível.",
+      "Verificar entrada falsa de ar e vazamento no escape.",
+      "Comparar sensores pré e pós-catalisador."
+    ]
+  },
+  {
+    "id": "knock",
+    "nome": "Sensor de Detonação",
+    "categoria": "Sensor",
+    "sistema": "Ignição e proteção do motor",
+    "tipo_sinal": "piezo",
+    "imagem": "assets/componentes/knock.png",
+    "icone": "🔊",
+    "funcao": "Detecta vibrações características de detonação para a ECU corrigir avanço de ignição e proteger o motor.",
+    "alimentacao": "Normalmente piezoelétrico sem alimentação externa direta",
+    "terra": "Blindagem/retorno conforme aplicação",
+    "sinal": "Sinal AC de pequena amplitude, filtrado pela ECU",
+    "pinos": "1 ou 2 fios + blindagem dependendo do sensor.",
+    "faixa_normal": "Baixa atividade sem detonação; picos transitórios em eventos de combustão anormal.",
+    "parametros": {
+      "amp_v": 0.15,
+      "freq_khz": 6.0
+    },
+    "dtcs": [
+      {
+        "codigo": "P0325",
+        "descricao": "Circuito do sensor de detonação"
+      },
+      {
+        "codigo": "P0327",
+        "descricao": "Sinal baixo do sensor de detonação"
+      },
+      {
+        "codigo": "P0328",
+        "descricao": "Sinal alto do sensor de detonação"
+      }
+    ],
+    "sintomas": "Perda de potência por atraso de avanço, ruído de detonação, consumo aumentado, luz de injeção.",
+    "diagnostico": [
+      "Conferir torque de aperto e posição no bloco.",
+      "Inspecionar blindagem e aterramento.",
+      "Verificar DTCs e avanço de ignição corrigido.",
+      "Evitar teste agressivo de pancada sem procedimento do fabricante."
+    ]
+  },
+  {
+    "id": "vss",
+    "nome": "Sensor VSS / Velocidade do Veículo",
+    "categoria": "Sensor",
+    "sistema": "Transmissão e ABS/BCM",
+    "tipo_sinal": "digital_freq",
+    "imagem": "assets/componentes/vss.png",
+    "icone": "🚗",
+    "funcao": "Informa velocidade do veículo para painel, transmissão, ABS/ESP, controle de cruzeiro e estratégias do motor.",
+    "alimentacao": "5 V ou 12 V em sensores Hall; indutivo em aplicações antigas",
+    "terra": "Terra de sensor",
+    "sinal": "Frequência proporcional à velocidade",
+    "pinos": "2 ou 3 fios conforme tecnologia.",
+    "faixa_normal": "Frequência cresce com velocidade; sem quedas ou interrupções.",
+    "parametros": {
+      "rpm_min": 0,
+      "rpm_max": 1800,
+      "freq_base_hz": 5,
+      "amp_v": 5,
+      "offset_v": 0,
+      "duty": 50
+    },
+    "dtcs": [
+      {
+        "codigo": "P0500",
+        "descricao": "Sensor de velocidade do veículo"
+      },
+      {
+        "codigo": "P0501",
+        "descricao": "Faixa/desempenho do VSS"
+      }
+    ],
+    "sintomas": "Velocímetro inoperante, troca de marchas irregular, ABS/ESP com falha, controle de cruzeiro indisponível.",
+    "diagnostico": [
+      "Comparar velocidade individual das rodas e VSS no scanner.",
+      "Verificar alimentação, terra e sinal em movimento seguro/elevador.",
+      "Inspecionar sensor, relutor e folga.",
+      "Avaliar rede CAN se a velocidade vier do módulo ABS."
+    ]
+  },
+  {
+    "id": "abs_wheel",
+    "nome": "Sensor de Rotação da Roda ABS",
+    "categoria": "Sensor",
+    "sistema": "Freios ABS/ESP",
+    "tipo_sinal": "digital_freq",
+    "imagem": "assets/componentes/abs_wheel.png",
+    "icone": "🛞",
+    "funcao": "Mede a velocidade individual de cada roda para controle ABS, estabilidade e tração.",
+    "alimentacao": "Ativo: 5–12 V; passivo indutivo: sem alimentação",
+    "terra": "Retorno ao módulo ABS",
+    "sinal": "Ativo: digital/corrente modulada; passivo: AC senoidal variável",
+    "pinos": "2 fios na maioria das aplicações.",
+    "faixa_normal": "Sinais das quatro rodas coerentes entre si, sem queda localizada.",
+    "parametros": {
+      "rpm_min": 0,
+      "rpm_max": 2200,
+      "freq_base_hz": 8,
+      "amp_v": 5,
+      "offset_v": 0,
+      "duty": 50
+    },
+    "dtcs": [
+      {
+        "codigo": "C0035",
+        "descricao": "Sensor de velocidade da roda dianteira esquerda"
+      },
+      {
+        "codigo": "C0040",
+        "descricao": "Sensor de velocidade da roda dianteira direita"
+      },
+      {
+        "codigo": "C0050",
+        "descricao": "Sensor de velocidade da roda traseira direita"
+      }
+    ],
+    "sintomas": "Luz ABS/ESP acesa, ABS desativado, controle de tração indisponível, leitura de roda zerada.",
+    "diagnostico": [
+      "Ler velocidade de cada roda no scanner.",
+      "Inspecionar anel magnético/relutor e rolamento.",
+      "Medir alimentação/retorno ou resistência conforme tipo.",
+      "Verificar chicote em região de movimento da suspensão."
+    ]
+  },
+  {
+    "id": "nox",
+    "nome": "Sensor NOx",
+    "categoria": "Sensor",
+    "sistema": "Pós-tratamento diesel/SCR",
+    "tipo_sinal": "can",
+    "imagem": "assets/componentes/nox.png",
+    "icone": "🟢",
+    "funcao": "Mede concentração de óxidos de nitrogênio no escapamento para controle SCR/ARLA e diagnóstico de emissões.",
+    "alimentacao": "12 V, terra e comunicação com módulo/ECU",
+    "terra": "Terra de potência",
+    "sinal": "Comunicação digital via CAN/LIN entre unidade do sensor e ECU",
+    "pinos": "Múltiplos fios: alimentação, terra, CAN/LIN e aquecimento interno.",
+    "faixa_normal": "Leitura plausível após aquecimento; resposta muda com carga e eficiência do SCR.",
+    "parametros": {
+      "base_ppm": 120,
+      "load_ppm": 450
+    },
+    "dtcs": [
+      {
+        "codigo": "P2200",
+        "descricao": "Circuito do sensor NOx banco 1"
+      },
+      {
+        "codigo": "P2201",
+        "descricao": "Faixa/desempenho do sensor NOx"
+      },
+      {
+        "codigo": "P20EE",
+        "descricao": "Eficiência do catalisador SCR abaixo do limite"
+      }
+    ],
+    "sintomas": "Luz de emissões, limitação de torque, contagem regressiva de partida, consumo anormal de ARLA.",
+    "diagnostico": [
+      "Verificar alimentação, terra e comunicação do sensor.",
+      "Confirmar aquecimento e status de prontidão.",
+      "Avaliar qualidade/nível de ARLA e eficiência SCR.",
+      "Não condenar sensor antes de verificar vazamentos e catalisador."
+    ]
+  },
+  {
+    "id": "parking",
+    "nome": "Sensor Ultrassônico de Estacionamento",
+    "categoria": "Sensor",
+    "sistema": "Conforto/ADAS básico",
+    "tipo_sinal": "ultrasonic",
+    "imagem": "assets/componentes/parking.png",
+    "icone": "📡",
+    "funcao": "Detecta obstáculos próximos por emissão/recepção ultrassônica para auxiliar manobras.",
+    "alimentacao": "5 V ou 12 V conforme módulo",
+    "terra": "Terra do módulo de estacionamento/BCM",
+    "sinal": "Pulso/linha digital ou comunicação com módulo",
+    "pinos": "3 fios ou rede dedicada conforme aplicação.",
+    "faixa_normal": "Distância calculada reduz com aproximação do obstáculo; sem ecos espúrios constantes.",
+    "parametros": {
+      "distance_min": 0.2,
+      "distance_max": 3.0
+    },
+    "dtcs": [
+      {
+        "codigo": "B0958",
+        "descricao": "Falha em sensor de auxílio de estacionamento"
+      },
+      {
+        "codigo": "U0159",
+        "descricao": "Perda de comunicação com módulo de estacionamento"
+      }
+    ],
+    "sintomas": "Bipe contínuo, ausência de alerta, mensagem no painel, sensor específico sem leitura.",
+    "diagnostico": [
+      "Escutar vibração/click do sensor ativo.",
+      "Conferir sujeira, pintura excessiva e trincas no para-choque.",
+      "Ler distância por sensor no scanner.",
+      "Verificar alimentação e comunicação do módulo."
+    ]
+  },
+  {
+    "id": "rain",
+    "nome": "Sensor de Chuva/Luminosidade",
+    "categoria": "Sensor",
+    "sistema": "Conforto/BCM",
+    "tipo_sinal": "analogico",
+    "imagem": "assets/componentes/rain.png",
+    "icone": "🌧️",
+    "funcao": "Detecta água e luminosidade no para-brisa para acionar limpadores e faróis automáticos.",
+    "alimentacao": "12 V ou 5 V pelo BCM",
+    "terra": "Terra do BCM",
+    "sinal": "LIN, analógico ou digital conforme arquitetura",
+    "pinos": "3 a 4 fios geralmente.",
+    "faixa_normal": "Leitura muda com gotículas/filme de água; luminosidade coerente com ambiente.",
+    "parametros": {
+      "min_v": 0.2,
+      "max_v": 4.8,
+      "normal_v": 2.0,
+      "label": "Nível de chuva"
+    },
+    "dtcs": [
+      {
+        "codigo": "B1360",
+        "descricao": "Sensor de chuva/luz - falha de circuito"
+      },
+      {
+        "codigo": "U0231",
+        "descricao": "Perda de comunicação com módulo de sensor de chuva"
+      }
+    ],
+    "sintomas": "Limpador automático inoperante, farol automático incorreto, sensibilidade irregular.",
+    "diagnostico": [
+      "Verificar gel/acoplamento óptico no para-brisa.",
+      "Conferir parametrização após troca de vidro.",
+      "Ler status no BCM.",
+      "Inspecionar alimentação e rede LIN quando aplicável."
+    ]
+  },
+  {
+    "id": "fuel_level",
+    "nome": "Sensor de Nível de Combustível",
+    "categoria": "Sensor",
+    "sistema": "Tanque/painel",
+    "tipo_sinal": "resistivo",
+    "imagem": "assets/componentes/fuel_level.png",
+    "icone": "⛽",
+    "funcao": "Informa o nível de combustível por boia e trilha resistiva ou sensor integrado ao módulo da bomba.",
+    "alimentacao": "Referência do painel/BCM/ECU",
+    "terra": "Retorno de sensor",
+    "sinal": "Resistência/tensão variável conforme posição da boia",
+    "pinos": "2 fios para sensor simples; módulo da bomba pode ter mais fios.",
+    "faixa_normal": "Variação contínua de vazio a cheio, sem pontos abertos.",
+    "parametros": {
+      "min_v": 0.3,
+      "max_v": 4.7,
+      "normal_v": 2.5,
+      "label": "Nível"
+    },
+    "dtcs": [
+      {
+        "codigo": "P0460",
+        "descricao": "Circuito do sensor de nível de combustível"
+      },
+      {
+        "codigo": "P0462",
+        "descricao": "Sinal baixo do nível"
+      },
+      {
+        "codigo": "P0463",
+        "descricao": "Sinal alto do nível"
+      }
+    ],
+    "sintomas": "Marcador incorreto, autonomia errada, oscilação no painel.",
+    "diagnostico": [
+      "Acompanhar resistência/tensão movimentando a boia.",
+      "Verificar aterramento do conjunto.",
+      "Conferir chicote sobre o tanque.",
+      "Validar calibração do painel/BCM."
+    ]
+  },
+  {
+    "id": "injector",
+    "nome": "Injetor de Combustível",
+    "categoria": "Atuador",
+    "sistema": "Injeção",
+    "tipo_sinal": "pwm_current",
+    "imagem": "assets/componentes/injector.png",
+    "icone": "💉",
+    "funcao": "Dosar combustível conforme tempo de injeção, pressão disponível e estratégia de controle da ECU.",
+    "alimentacao": "12 V pós-relé ou driver dedicado; diesel common rail pode usar tensões elevadas no driver",
+    "terra": "Comutado pela ECU/driver",
+    "sinal": "Pulso de acionamento; corrente com rampa e pico conforme tipo",
+    "pinos": "2 fios por injetor na maioria dos sistemas.",
+    "faixa_normal": "Pulso coerente com rotação/carga; corrente sem circuito aberto ou curto.",
+    "parametros": {
+      "freq_hz": 20,
+      "duty": 8,
+      "amp_v": 12,
+      "current_peak": 1.2
+    },
+    "dtcs": [
+      {
+        "codigo": "P0201",
+        "descricao": "Circuito do injetor cilindro 1"
+      },
+      {
+        "codigo": "P0202",
+        "descricao": "Circuito do injetor cilindro 2"
+      },
+      {
+        "codigo": "P0263",
+        "descricao": "Contribuição/balanço do cilindro 1"
+      }
+    ],
+    "sintomas": "Falha de cilindro, fumaça, consumo alto, partida difícil, vibração.",
+    "diagnostico": [
+      "Medir resistência quando aplicável.",
+      "Analisar pulso e corrente com osciloscópio/garra.",
+      "Executar teste de balanceamento/contribuição.",
+      "Verificar pressão de combustível antes de condenar injetor."
+    ]
+  },
+  {
+    "id": "ignition_coil",
+    "nome": "Bobina de Ignição",
+    "categoria": "Atuador",
+    "sistema": "Ignição",
+    "tipo_sinal": "pwm_current",
+    "imagem": "assets/componentes/ignition_coil.png",
+    "icone": "⚡",
+    "funcao": "Eleva a tensão para gerar centelha na vela em motores ciclo Otto.",
+    "alimentacao": "12 V pós-chave/relé",
+    "terra": "Terra de potência e comando pela ECU",
+    "sinal": "Pulso de dwell; corrente primária sobe até o corte",
+    "pinos": "2 a 4 fios conforme bobina simples, COP ou módulo integrado.",
+    "faixa_normal": "Dwell coerente com rotação e tensão de bateria; ausência de falhas de ignição.",
+    "parametros": {
+      "freq_hz": 15,
+      "duty": 12,
+      "amp_v": 12,
+      "current_peak": 6.0
+    },
+    "dtcs": [
+      {
+        "codigo": "P0351",
+        "descricao": "Circuito primário/secundário da bobina A"
+      },
+      {
+        "codigo": "P0301",
+        "descricao": "Falha de combustão cilindro 1"
+      }
+    ],
+    "sintomas": "Falha em aceleração, luz de injeção piscando, perda de potência, marcha lenta irregular.",
+    "diagnostico": [
+      "Trocar bobina de cilindro e verificar se a falha acompanha.",
+      "Conferir vela, gap e compressão.",
+      "Analisar comando primário e alimentação.",
+      "Evitar desconectar secundário sem ferramenta adequada."
+    ]
+  },
+  {
+    "id": "throttle_body",
+    "nome": "Corpo de Borboleta Eletrônico",
+    "categoria": "Atuador",
+    "sistema": "Aceleração eletrônica",
+    "tipo_sinal": "motor_dc",
+    "imagem": "assets/componentes/throttle_body.png",
+    "icone": "🦋",
+    "funcao": "Controla a abertura da borboleta por motor elétrico, com sensores redundantes de posição para segurança funcional.",
+    "alimentacao": "12 V/driver H-bridge pela ECU",
+    "terra": "Retorno de potência e terra de sensores",
+    "sinal": "PWM bidirecional no motor + sinais TPS redundantes",
+    "pinos": "6 fios típico: motor + dois sensores TPS.",
+    "faixa_normal": "Abertura comandada acompanha pedal; sinais redundantes plausíveis.",
+    "parametros": {
+      "freq_hz": 120,
+      "duty": 35,
+      "amp_v": 12,
+      "current_peak": 2.5
+    },
+    "dtcs": [
+      {
+        "codigo": "P2101",
+        "descricao": "Desempenho do atuador da borboleta"
+      },
+      {
+        "codigo": "P2119",
+        "descricao": "Faixa/desempenho da borboleta fechada"
+      },
+      {
+        "codigo": "P2135",
+        "descricao": "Correlação TPS"
+      }
+    ],
+    "sintomas": "Modo emergência, aceleração limitada, EPC, rotação instável, partida com rotação alta.",
+    "diagnostico": [
+      "Comparar pedal, comando de borboleta e posição real no scanner.",
+      "Verificar corpo sujo/travando.",
+      "Conferir alimentação do motor e sinais TPS.",
+      "Executar adaptação/calibração após limpeza/troca."
+    ]
+  },
+  {
+    "id": "egr",
+    "nome": "Válvula EGR",
+    "categoria": "Atuador",
+    "sistema": "Emissões",
+    "tipo_sinal": "pwm_current",
+    "imagem": "assets/componentes/egr.png",
+    "icone": "♻️",
+    "funcao": "Recircula parte dos gases de escape para reduzir NOx, principalmente em motores diesel e Otto modernos.",
+    "alimentacao": "12 V ou 5 V conforme atuador",
+    "terra": "Comando/retorno pela ECU",
+    "sinal": "PWM ou motor passo a passo; feedback de posição em alguns sistemas",
+    "pinos": "2 a 6 fios conforme controle e realimentação.",
+    "faixa_normal": "Abertura varia com carga/temperatura; fechada em condições incompatíveis.",
+    "parametros": {
+      "freq_hz": 80,
+      "duty": 40,
+      "amp_v": 12,
+      "current_peak": 1.5
+    },
+    "dtcs": [
+      {
+        "codigo": "P0400",
+        "descricao": "Fluxo EGR"
+      },
+      {
+        "codigo": "P0401",
+        "descricao": "Fluxo EGR insuficiente"
+      },
+      {
+        "codigo": "P0402",
+        "descricao": "Fluxo EGR excessivo"
+      },
+      {
+        "codigo": "P0403",
+        "descricao": "Circuito de controle EGR"
+      }
+    ],
+    "sintomas": "Fumaça, perda de potência, marcha lenta irregular, NOx elevado, modo emergência.",
+    "diagnostico": [
+      "Comandar EGR pelo scanner e observar resposta.",
+      "Verificar carbonização e travamento mecânico.",
+      "Comparar MAP/MAF antes e após comando de EGR.",
+      "Conferir alimentação, PWM e sensor de posição."
+    ]
+  },
+  {
+    "id": "fuel_pump",
+    "nome": "Bomba de Combustível",
+    "categoria": "Atuador",
+    "sistema": "Alimentação de combustível",
+    "tipo_sinal": "motor_dc",
+    "imagem": "assets/componentes/fuel_pump.png",
+    "icone": "⛽",
+    "funcao": "Fornece vazão e pressão de combustível ao sistema de baixa ou alta pressão, conforme arquitetura.",
+    "alimentacao": "12 V via relé ou módulo PWM",
+    "terra": "Terra de potência",
+    "sinal": "Tensão contínua ou PWM de controle",
+    "pinos": "2 fios na bomba simples; módulo PWM pode ter 4 ou mais.",
+    "faixa_normal": "Pressão e vazão dentro da especificação; corrente compatível sem excesso.",
+    "parametros": {
+      "freq_hz": 200,
+      "duty": 55,
+      "amp_v": 12,
+      "current_peak": 5.0
+    },
+    "dtcs": [
+      {
+        "codigo": "P0230",
+        "descricao": "Circuito primário da bomba"
+      },
+      {
+        "codigo": "P0231",
+        "descricao": "Tensão baixa no circuito da bomba"
+      },
+      {
+        "codigo": "P0087",
+        "descricao": "Pressão do rail/sistema baixa"
+      }
+    ],
+    "sintomas": "Partida difícil, apagamento, falta de potência, pressão baixa, ruído excessivo da bomba.",
+    "diagnostico": [
+      "Medir pressão e vazão.",
+      "Medir tensão na bomba sob carga e queda de tensão no terra.",
+      "Analisar corrente com garra amperimétrica.",
+      "Conferir filtro, pré-filtro e regulador."
+    ]
+  },
+  {
+    "id": "cooling_fan",
+    "nome": "Ventoinha de Arrefecimento",
+    "categoria": "Atuador",
+    "sistema": "Arrefecimento",
+    "tipo_sinal": "motor_dc",
+    "imagem": "assets/componentes/cooling_fan.png",
+    "icone": "🌀",
+    "funcao": "Remove calor do radiador/condensador conforme temperatura do motor e pressão do ar-condicionado.",
+    "alimentacao": "12 V por relé, resistor ou módulo PWM",
+    "terra": "Terra de potência",
+    "sinal": "Liga/desliga, estágios ou PWM",
+    "pinos": "2 fios em motor simples; módulos PWM possuem comando adicional.",
+    "faixa_normal": "Acionamento em temperatura/pressão especificada; velocidade proporcional quando PWM.",
+    "parametros": {
+      "freq_hz": 100,
+      "duty": 65,
+      "amp_v": 12,
+      "current_peak": 12.0
+    },
+    "dtcs": [
+      {
+        "codigo": "P0480",
+        "descricao": "Circuito de controle da ventoinha 1"
+      },
+      {
+        "codigo": "P0481",
+        "descricao": "Circuito de controle da ventoinha 2"
+      }
+    ],
+    "sintomas": "Superaquecimento, ar-condicionado com baixa eficiência, ventoinha ligada direto, fusível queimado.",
+    "diagnostico": [
+      "Comandar ventoinha pelo scanner.",
+      "Verificar relé, fusível, resistor/módulo e queda de tensão.",
+      "Medir corrente do motor.",
+      "Conferir ECT e pressão do A/C."
+    ]
+  },
+  {
+    "id": "ecu",
+    "nome": "ECM / ECU - Módulo de Controle do Motor",
+    "categoria": "Módulo",
+    "sistema": "Rede e gerenciamento eletrônico",
+    "tipo_sinal": "can",
+    "imagem": "assets/componentes/ecu.png",
+    "icone": "🧠",
+    "funcao": "Gerencia a injeção eletrônica de combustível, o ponto de ignição, emissões, autodiagnóstico e estratégias de operação do motor.",
+    "alimentacao": "12 V bateria, 12 V pós-chave e eventuais relés principais",
+    "terra": "Terras de potência e sinal, geralmente múltiplos pontos",
+    "sinal": "Entradas analógicas/digitais, saídas PWM/drivers e rede CAN/LIN",
+    "pinos": "Conectores multipinos conforme fabricante.",
+    "faixa_normal": "Alimentações estáveis, comunicação CAN sem erros e sensores plausíveis.",
+    "parametros": {
+      "base_ppm": 0,
+      "load_ppm": 1
+    },
+    "dtcs": [
+      {
+        "codigo": "U0100",
+        "descricao": "Perda de comunicação com ECM/PCM"
+      },
+      {
+        "codigo": "P0606",
+        "descricao": "Falha interna do processador ECM/ECU"
+      },
+      {
+        "codigo": "P0641",
+        "descricao": "Circuito da referência 5 V A"
+      }
+    ],
+    "sintomas": "Sem partida, marcha irregular, falhas de injeção/ignição, modo de emergência, perda de comunicação com scanner.",
+    "diagnostico": [
+      "Antes de condenar módulo, medir alimentações e terras sob carga.",
+      "Verificar rede CAN: resistência, curto e atividade.",
+      "Conferir referência 5 V e sensores em curto.",
+      "Validar imobilizador e relé principal."
+    ]
+  },
+  {
+    "id": "abs_module",
+    "nome": "ABS - Módulo do Freio Antitravamento",
+    "categoria": "Módulo",
+    "sistema": "Freios e estabilidade",
+    "tipo_sinal": "can",
+    "imagem": "assets/componentes/abs_module.png",
+    "icone": "🛑",
+    "funcao": "Controla modulação hidráulica dos freios, ABS, distribuição eletrônica, controle de tração e estabilidade.",
+    "alimentacao": "12 V bateria/pós-chave com fusíveis dedicados",
+    "terra": "Terras de potência",
+    "sinal": "Sensores de roda, pressão, yaw/lateral e comunicação CAN",
+    "pinos": "Conector multipinos + unidade hidráulica.",
+    "faixa_normal": "Comunicação ativa; velocidades de roda coerentes; solenoides e bomba sem falha.",
+    "parametros": {
+      "base_ppm": 0,
+      "load_ppm": 1
+    },
+    "dtcs": [
+      {
+        "codigo": "U0121",
+        "descricao": "Perda de comunicação com módulo ABS"
+      },
+      {
+        "codigo": "C0110",
+        "descricao": "Circuito do motor da bomba ABS"
+      },
+      {
+        "codigo": "C0040",
+        "descricao": "Sensor de velocidade da roda dianteira direita"
+      }
+    ],
+    "sintomas": "Luz ABS/ESP, freio convencional preservado mas ABS inativo, controle de estabilidade indisponível.",
+    "diagnostico": [
+      "Ler DTCs do módulo ABS, não apenas da ECU.",
+      "Comparar sensores de roda em movimento.",
+      "Verificar alimentação de bomba e solenoides.",
+      "Conferir fluido e sangria quando houver intervenção hidráulica."
+    ]
+  },
+  {
+    "id": "airbag_module",
+    "nome": "SRS - Módulo do Airbag",
+    "categoria": "Módulo",
+    "sistema": "Segurança passiva",
+    "tipo_sinal": "can",
+    "imagem": "assets/componentes/airbag_module.png",
+    "icone": "🎈",
+    "funcao": "Controla sensores de colisão, airbags e pré-tensionadores dos cintos de segurança, realizando autodiagnóstico do sistema suplementar de retenção.",
+    "alimentacao": "12 V com reserva interna de energia",
+    "terra": "Terra dedicado de segurança",
+    "sinal": "Sensores de impacto, squibs com resistência monitorada, rede CAN",
+    "pinos": "Conector multipinos com travas de segurança.",
+    "faixa_normal": "Resistências dos disparadores dentro da faixa; sem curto/aberto; comunicação ativa.",
+    "parametros": {
+      "base_ppm": 0,
+      "load_ppm": 1
+    },
+    "dtcs": [
+      {
+        "codigo": "B1000",
+        "descricao": "Falha do módulo SRS"
+      },
+      {
+        "codigo": "B0010",
+        "descricao": "Circuito do airbag do motorista"
+      },
+      {
+        "codigo": "B0051",
+        "descricao": "Sensor/cinto/ocupação conforme aplicação"
+      }
+    ],
+    "sintomas": "Luz de airbag acesa, sistema desativado, falha em pré-tensionador ou sensor de ocupação.",
+    "diagnostico": [
+      "Desconectar bateria e seguir tempo de segurança antes de intervenção.",
+      "Nunca medir squib com multímetro comum sem procedimento.",
+      "Ler DTCs SRS com scanner compatível.",
+      "Inspecionar conectores sob bancos e histórico de colisão."
+    ]
+  },
+  {
+    "id": "bcm",
+    "nome": "BCM - Módulo de Carroceria",
+    "categoria": "Módulo",
+    "sistema": "Conforto, iluminação e rede",
+    "tipo_sinal": "can",
+    "imagem": "assets/componentes/bcm.png",
+    "icone": "💡",
+    "funcao": "Gerencia iluminação, travas, limpadores, alarme, comandos de conforto e comunicação entre redes.",
+    "alimentacao": "12 V permanente e pós-chave",
+    "terra": "Terras de módulo",
+    "sinal": "Entradas de interruptores, saídas transistorizadas/relés, LIN/CAN",
+    "pinos": "Múltiplos conectores conforme arquitetura.",
+    "faixa_normal": "Comunicação ativa, comandos coerentes e saídas sem sobrecorrente.",
+    "parametros": {
+      "base_ppm": 0,
+      "load_ppm": 1
+    },
+    "dtcs": [
+      {
+        "codigo": "U0140",
+        "descricao": "Perda de comunicação com BCM"
+      },
+      {
+        "codigo": "B1001",
+        "descricao": "Falha de configuração/programação do módulo"
+      }
+    ],
+    "sintomas": "Falhas de luzes, travas, limpadores, alarme, consumo parasita, perda de comunicação com módulos secundários.",
+    "diagnostico": [
+      "Verificar tensão de bateria e quedas de tensão em aterramentos.",
+      "Ler entradas e saídas por dados ao vivo.",
+      "Checar rede LIN/CAN e fusíveis.",
+      "Validar codificação após substituição."
+    ]
+  },
+  {
+    "id": "pcm",
+    "nome": "PCM - Módulo de Controle do Trem de Força",
+    "categoria": "Módulo",
+    "sistema": "Trem de força",
+    "tipo_sinal": "can",
+    "imagem": "assets/componentes/pcm.png",
+    "icone": "⚙️",
+    "funcao": "Controla de forma integrada o motor e a transmissão, coordenando torque, trocas de marcha, emissões e estratégias de dirigibilidade.",
+    "alimentacao": "12 V permanente e pós-chave, com relé principal",
+    "terra": "Terras de potência e sinal",
+    "sinal": "Entradas de sensores do motor/transmissão, saídas PWM e rede CAN/LIN",
+    "pinos": "Conectores multipinos conforme fabricante.",
+    "faixa_normal": "Alimentações estáveis, comunicação CAN ativa e parâmetros coerentes entre motor e transmissão.",
+    "parametros": {
+      "base_ppm": 0,
+      "load_ppm": 1
+    },
+    "dtcs": [
+      {
+        "codigo": "U0101",
+        "descricao": "Perda de comunicação com TCM"
+      },
+      {
+        "codigo": "P0601",
+        "descricao": "Erro de memória interna do PCM"
+      },
+      {
+        "codigo": "P0700",
+        "descricao": "Solicitação de MIL pelo módulo da transmissão"
+      }
+    ],
+    "sintomas": "Trocas inadequadas, perda de desempenho, luz de injeção e modo de segurança.",
+    "diagnostico": [
+      "Verificar alimentações e aterramentos sob carga.",
+      "Ler dados ao vivo de motor e transmissão.",
+      "Avaliar rede CAN e sincronismo com TCM.",
+      "Confirmar software/codificação após substituição."
+    ]
+  },
+  {
+    "id": "tcm",
+    "nome": "TCM - Módulo de Controle da Transmissão",
+    "categoria": "Módulo",
+    "sistema": "Transmissão automática/automatizada",
+    "tipo_sinal": "can",
+    "imagem": "assets/componentes/tcm.png",
+    "icone": "🔁",
+    "funcao": "Gerencia as trocas de marchas, controle hidráulico/solenoides, lock-up e estratégias adaptativas da transmissão.",
+    "alimentacao": "12 V bateria e pós-chave com fusível dedicado",
+    "terra": "Terra dedicado de potência e sinal",
+    "sinal": "Sensores de rotação, temperatura do fluido, seletor, solenoides e CAN",
+    "pinos": "Conector multipinos do módulo ou mecatrônica.",
+    "faixa_normal": "Comunicação ativa, sensores plausíveis e solenóides dentro da corrente especificada.",
+    "parametros": {
+      "base_ppm": 0,
+      "load_ppm": 1
+    },
+    "dtcs": [
+      {
+        "codigo": "P0700",
+        "descricao": "Falha geral no sistema da transmissão"
+      },
+      {
+        "codigo": "P0715",
+        "descricao": "Falha no sensor de velocidade de entrada da transmissão"
+      },
+      {
+        "codigo": "U0101",
+        "descricao": "Perda de comunicação com TCM"
+      }
+    ],
+    "sintomas": "Marchas travadas, trancos, patinação, modo de segurança e falha no lock-up.",
+    "diagnostico": [
+      "Ler DTCs específicos da transmissão.",
+      "Comparar rotações de entrada e saída.",
+      "Medir alimentação e atuação dos solenóides.",
+      "Conferir condição e nível do fluido."
+    ]
+  },
+  {
+    "id": "eps_module",
+    "nome": "EPS - Módulo da Direção Elétrica",
+    "categoria": "Módulo",
+    "sistema": "Direção assistida elétrica",
+    "tipo_sinal": "can",
+    "imagem": "assets/componentes/eps_module.png",
+    "icone": "🛞",
+    "funcao": "Controla o motor elétrico de assistência da direção, ajustando o esforço no volante conforme velocidade, torque e estratégia de segurança.",
+    "alimentacao": "12 V ou alta corrente dedicada via fusível",
+    "terra": "Terra de potência reforçado",
+    "sinal": "Sensor de torque/ângulo de direção, velocidade do veículo e rede CAN",
+    "pinos": "Conectores do módulo e do motor elétrico.",
+    "faixa_normal": "Sem falhas de torque/ângulo, alimentação estável e assistência coerente com a velocidade.",
+    "parametros": {
+      "base_ppm": 0,
+      "load_ppm": 1
+    },
+    "dtcs": [
+      {
+        "codigo": "U0131",
+        "descricao": "Perda de comunicação com módulo EPS"
+      },
+      {
+        "codigo": "C1554",
+        "descricao": "Falha no sensor de torque da direção"
+      },
+      {
+        "codigo": "C0545",
+        "descricao": "Falha no motor da direção elétrica"
+      }
+    ],
+    "sintomas": "Direção pesada, luz EPS, assistência intermitente e centralização deficiente.",
+    "diagnostico": [
+      "Verificar alimentação principal e queda de tensão em carga.",
+      "Ler sensor de torque e ângulo pelo scanner.",
+      "Checar comunicação CAN e calibração.",
+      "Confirmar ausência de travamento mecânico na caixa."
+    ]
+  },
+  {
+    "id": "epb_module",
+    "nome": "EPB - Módulo do Freio de Estacionamento Eletrônico",
+    "categoria": "Módulo",
+    "sistema": "Freio de estacionamento eletrônico",
+    "tipo_sinal": "can",
+    "imagem": "assets/componentes/epb_module.png",
+    "icone": "🅿️",
+    "funcao": "Aciona e libera eletronicamente o freio de estacionamento, monitorando motores, pinças, chaves e estratégias de segurança.",
+    "alimentacao": "12 V bateria com alta corrente e fusível dedicado",
+    "terra": "Terra de potência dedicado",
+    "sinal": "Comando do interruptor EPB, sensores de posição/corrente e comunicação CAN",
+    "pinos": "Conector do módulo + atuadores traseiros ou unidade central.",
+    "faixa_normal": "Acionamento e liberação completos, corrente coerente e comunicação sem falhas.",
+    "parametros": {
+      "base_ppm": 0,
+      "load_ppm": 1
+    },
+    "dtcs": [
+      {
+        "codigo": "C1111",
+        "descricao": "Falha no atuador do freio de estacionamento eletrônico"
+      },
+      {
+        "codigo": "U0128",
+        "descricao": "Perda de comunicação com módulo EPB"
+      },
+      {
+        "codigo": "C10E0",
+        "descricao": "Falha no interruptor/comando do EPB"
+      }
+    ],
+    "sintomas": "Freio de estacionamento não aciona, não libera, mensagem no painel e modo de serviço indisponível.",
+    "diagnostico": [
+      "Verificar tensão da bateria antes de testes.",
+      "Ler corrente e posição dos atuadores.",
+      "Checar interruptor EPB e rede CAN.",
+      "Executar modo de serviço conforme o fabricante."
+    ]
+  }
+]
